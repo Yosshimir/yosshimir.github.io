@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Automatic generation of evaluation schemes for evolutionary multiobjective clustering: methodology, benchmarks and research results.">
+<meta name="theme-color" content="#f6f7f3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Master’s Thesis Research | Yosshio Del Angel Zapata">
+<meta property="og:description" content="Automatic generation of evaluation schemes for evolutionary multiobjective clustering: methodology, benchmarks and research results.">
+<title>Master’s Thesis Research | Yosshio Del Angel Zapata</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="index.html" aria-label="Yosshio Del Angel Zapata, home"><span class="mark" aria-hidden="true">YZ</span> Yosshio Del Angel Zapata</a>
+<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="research.html" aria-current="page">MSc research</a><a href="pos.html">POS project</a><a class="nav-contact" href="index.html#contact">Contact</a></nav>
+</div></header>
+<main id="main" class="wrap">
+
+<div class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>MSc research</span></div>
+<section class="hero project-hero" aria-labelledby="research-title">
+  <div class="hero-copy">
+    <p class="overline">Master’s thesis · CINVESTAV · 2023–2026</p>
+    <h1 id="research-title">Automatic generation of evaluation schemes for evolutionary multiobjective clustering</h1>
+    <p class="lead">My master's research explored whether evolutionary computation could automatically design nonlinear evaluation functions for clustering, rather than relying only on manually selected criteria.</p>
+    <div class="buttons"><a class="button primary" href="#results">Explore the results <span aria-hidden="true">↓</span></a><a class="button secondary" href="Yosshio_Del_Angel_Zapata_Public_CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div>
+  </div>
+  <aside class="hero-panel" aria-labelledby="panel-title">
+<div>
+<div class="panel-top"><p class="overline">MSc thesis · CINVESTAV</p><span class="panel-year">2023–2026</span></div>
+<h2 id="panel-title">Automatically designing better clustering objectives.</h2>
+<div class="workflow-mini" role="img" aria-label="Conceptual workflow: cluster validity indices, Cartesian genetic programming, and direct evaluation.">
+<div class="mini-node"><div class="cluster" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>Validity<br>indices</span></div><span class="mini-arrow" aria-hidden="true">→</span>
+<div class="mini-node"><div class="math-mini" aria-hidden="true"><b>+</b><b>÷</b><b>×</b><b>√</b><b>log</b><b>x²</b></div><span>Cartesian genetic programming</span></div><span class="mini-arrow" aria-hidden="true">→</span>
+<div class="mini-node"><div class="bars-mini" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span>Direct<br>evaluation</span></div>
+</div>
+<p class="panel-caption">Conceptual method overview · not experimental data</p>
+</div>
+<div>
+<div class="hero-metrics">
+<div class="hero-metric"><strong>54</strong><span>Generated evaluation schemes</span></div>
+<div class="hero-metric"><strong>40</strong><span>Clustering problems tested</span></div>
+<div class="hero-metric"><strong>6/7</strong><span>Categories with top median ARI*</span></div>
+</div>
+<a class="panel-link" href="#results">*See comparison and limitations <span aria-hidden="true">↗</span></a>
+</div>
+</aside>
+</section>
+<dl class="project-meta"><div><dt>Institution</dt><dd>CINVESTAV, Tamaulipas Unit</dd></div><div><dt>Advisor</dt><dd>Dr. Mario Garza Fabre</dd></div><div><dt>Milestone</dt><dd>Thesis defended · 14 Dec 2026</dd></div><div><dt>Tools</dt><dd>C++, Python, Linux, SLURM</dd></div></dl>
+<article class="case case-study" id="methodology" aria-labelledby="method-title">
+<h2 id="method-title">Research methodology</h2>
+<p class="case-intro">A Cartesian genetic programming (CGP) approach to constructing and assessing new multiobjective evaluation schemes from existing cluster validity indices (CVIs).</p>
+<div class="method" aria-label="Research methodology">
+<div class="method-card"><span class="step">01 / Inputs</span><h4>Cluster validity indices</h4><p>Use existing CVIs as a vocabulary for evaluating candidate clusterings.</p></div>
+<div class="method-card"><span class="step">02 / Generation</span><h4>Cartesian genetic programming</h4><p>Evolve mathematical combinations of indices to produce candidate objective functions.</p></div>
+<div class="method-card"><span class="step">03 / Training</span><h4>Indirect evaluation</h4><p>Score candidates using precomputed clusterings instead of rerunning an optimizer each time.</p></div>
+<div class="method-card"><span class="step">04 / Validation</span><h4>Direct benchmarking</h4><p>Integrate schemes into evolutionary multiobjective clustering and assess external ARI.</p></div>
+</div>
+<h2 class="results-heading" id="results">Experimental results</h2>
+<div class="results">
+<div class="result-card">
+<h4>Direct clustering performance</h4>
+<p>Highest median adjusted Rand index (ARI), by problem category.</p>
+<div class="big-result"><strong>6/7</strong><span>Categories led by generated schemes</span></div>
+<div class="cat-grid" role="img" aria-label="Generated schemes led six of seven problem categories. A literature scheme led one category."><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="legend"><span><i></i> Generated · 6</span><span><i></i> Literature · 1</span></div>
+<p>Comparison of 15 generated and 9 literature schemes selected by mean indirect fitness. A literature scheme led the mixed-characteristics category.</p>
+</div>
+<div class="result-card">
+<h4>Does indirect fitness predict direct ARI?</h4>
+<p>Reported correlation coefficients between indirect fitness and direct performance; bar scale 0–1.</p>
+<div class="chart-group">
+<h5>Global scheme-level medians (n = 54)</h5>
+<div class="bar-row"><span>Pearson</span><div class="track"><div class="fill" style="width:65.7%"></div></div><strong>0.657</strong></div>
+<div class="bar-row"><span>Spearman</span><div class="track"><div class="fill spearman" style="width:34.9%"></div></div><strong>0.349</strong></div>
+</div>
+<div class="chart-group">
+<h5>Scheme–problem pairs (n = 2,160)</h5>
+<div class="bar-row"><span>Pearson</span><div class="track"><div class="fill" style="width:69.5%"></div></div><strong>0.695</strong></div>
+<div class="bar-row"><span>Spearman</span><div class="track"><div class="fill spearman" style="width:64.6%"></div></div><strong>0.646</strong></div>
+</div>
+<div class="scale" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></div>
+<p>Indirect evaluation is a useful training surrogate, but is not a replacement for direct validation.</p>
+</div>
+</div>
+<div class="research-note"><strong>Experimental scope.</strong> 54 generated schemes, 18 literature references, 40 clustering problems spanning seven categories, and 31 independent runs per direct test scenario. The study included test problems excluded from training.</div>
+<details open>
+<summary>Further findings, limitations and research reference</summary>
+<ul><li>In the selected comparison, generated schemes achieved the highest reported indirect fitness across all seven categories.</li><li>Several generated schemes were competitive on unseen problems; more diverse training sets tended to yield broader competitiveness.</li><li>Additional active CGP nodes or input indices did not necessarily improve discriminative capability.</li><li>No scheme consistently dominated all categories. High indirect fitness does not guarantee high direct ARI; computational complexity remains an avenue for further study.</li></ul>
+<p><cite>Del Angel Zapata, Y. (2026). Generación automática de esquemas de evaluación para agrupamiento evolutivo multiobjetivo.</cite> Master's thesis, CINVESTAV, Unidad Tamaulipas. Sections 4.3–4.5 and Chapter 5.</p>
+</details>
+<div class="source"><span>Research results summarized from the defended master's thesis. Visual summaries are newly prepared from reported aggregate values; original figures, datasets and implementation are not distributed here.</span><span>Thesis source code is private. Publication or code-release status can be updated when appropriate.</span></div>
+
+</article>
+<div class="study-footer"><a class="button secondary" href="index.html#projects">← All projects</a><a class="button primary" href="pos.html">Next project: Inventory &amp; POS →</a></div>
+
+</main>
+<footer class="wrap"><span>© 2026 Yosshio Del Angel Zapata</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
